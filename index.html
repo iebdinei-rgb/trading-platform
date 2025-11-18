@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أبو مسعود للتداول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffc107;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #ffc107;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 193, 7, 0.2);
+        }
+
+        .auth-form {
+            max-width: 400px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffc107;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ffc107;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #ffc107;
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        .card-title {
+            color: #ffc107;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-change {
+            font-size: 12px;
+            color: #4caf50;
+        }
+
+        .card-change.negative {
+            color: #f44336;
+        }
+
+        .trades-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #ffc107;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: right;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 193, 7, 0.1);
+        }
+
+        .status-open {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .status-closed {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .profit {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .loss {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            background: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #ffc107;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🐎 أبو مسعود</div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="logout()" id="logoutBtn" style="display: none;">تسجيل الخروج</button>
+                <button class="btn-primary" onclick="showLoginForm()" id="loginBtn">تسجيل الدخول</button>
+            </div>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <div id="authSection" class="auth-form">
+            <h2 style="margin-bottom: 20px; text-align: center;">تسجيل الدخول</h2>
+            <div id="authMessage"></div>
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="badhr5@gmail.com" value="badhr5@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" placeholder="كلمة المرور" value="AbuMasoud@2024#SecureAdmin!Tr@d1ng">
+            </div>
+            <button class="btn-primary" onclick="login()" style="width: 100%; margin-bottom: 10px;">دخول</button>
+            <button class="btn-secondary" onclick="toggleRegister()" style="width: 100%;">إنشاء حساب جديد</button>
+
+            <div id="registerForm" class="hidden" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255, 193, 7, 0.2);">
+                <h3 style="margin-bottom: 15px;">تسجيل حساب جديد</h3>
+                <div class="form-group">
+                    <label>الاسم</label>
+                    <input type="text" id="name" placeholder="اسمك">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" placeholder="بريدك الإلكتروني">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="regPassword" placeholder="كلمة مرور قوية">
+                </div>
+                <button class="btn-primary" onclick="register()" style="width: 100%;">إنشاء الحساب</button>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم -->
+        <div id="dashboard" class="hidden">
+            <div id="message"></div>
+
+            <!-- بطاقات الإحصائيات -->
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-title">الرصيد المتاح</div>
+                    <div class="card-value" id="balance">0.00</div>
+                    <div class="card-change">دولار أمريكي</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">الرصيد المجمد</div>
+                    <div class="card-value" id="frozenBalance">0.00</div>
+                    <div class="card-change">في الصفقات</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">الصفقات المفتوحة</div>
+                    <div class="card-value" id="openTradesCount">0</div>
+                    <div class="card-change">صفقة نشطة</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">إجمالي الرصيد</div>
+                    <div class="card-value" id="totalBalance">0.00</div>
+                    <div class="card-change">متاح + مجمد</div>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="showTradeForm()">فتح صفقة جديدة</button>
+                <button class="btn-secondary" onclick="showDepositForm()">إيداع أموال</button>
+                <button class="btn-secondary" onclick="showWithdrawForm()">سحب أموال</button>
+            </div>
+
+            <!-- نموذج فتح صفقة -->
+            <div id="tradeForm" class="hidden" style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 10px; margin-bottom: 30px; border: 1px solid rgba(255, 193, 7, 0.2);">
+                <h3 style="color: #ffc107; margin-bottom: 15px;">فتح صفقة جديدة</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div class="form-group">
+                        <label>زوج العملة</label>
+                        <input type="text" id="pair" placeholder="BTC/USDT">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الصفقة</label>
+                        <select id="tradeType" style="width: 100%; padding: 12px; border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 5px; background: rgba(255, 255, 255, 0.05); color: #fff;">
+                            <option value="buy">شراء</option>
+                            <option value="sell">بيع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>سعر الدخول</label>
+                        <input type="number" id="entryPrice" placeholder="45000" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>الكمية</label>
+                        <input type="number" id="quantity" placeholder="0.5" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>الرافعة المالية</label>
+                        <input type="number" id="leverage" placeholder="1" value="1" step="0.1">
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn-primary" onclick="openTrade()" style="flex: 1;">فتح الصفقة</button>
+                    <button class="btn-secondary" onclick="hideTradeForm()" style="flex: 1;">إلغاء</button>
+                </div>
+            </div>
+
+            <!-- الصفقات المفتوحة -->
+            <div class="trades-section">
+                <h2 class="section-title">الصفقات المفتوحة</h2>
+                <div id="tradesTable" class="loading">جاري التحميل...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحديد URL الخادم بناءً على البيئة
+        const getAPIUrl = () => {
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                return 'http://localhost:3001/api';
+            }
+            // للخوادم البعيدة
+            return window.location.origin.replace(/^http/, 'http') + ':3001/api';
+        };
+        const API_URL = getAPIUrl();
+        let token = localStorage.getItem('token');
+        let currentUser = null;
+
+        // تسجيل الدخول
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showMessage('authMessage', 'الرجاء ملء جميع الحقول', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    token = data.token;
+                    currentUser = data.user;
+                    localStorage.setItem('token', token);
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    showDashboard();
+                } else {
+                    showMessage('authMessage', data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('authMessage', 'خطأ في الاتصال: ' + error.message, 'error');
+            }
+        }
+
+        // التسجيل
+        async function register() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!name || !email || !password) {
+                showMessage('authMessage', 'الرجاء ملء جميع الحقول', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('authMessage', 'تم التسجيل بنجاح! الآن سجل دخولك', 'success');
+                    document.getElementById('email').value = email;
+                    document.getElementById('password').value = password;
+                    document.getElementById('registerForm').classList.add('hidden');
+                } else {
+                    showMessage('authMessage', data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('authMessage', 'خطأ في الاتصال', 'error');
+            }
+        }
+
+        // فتح صفقة
+        async function openTrade() {
+            const pair = document.getElementById('pair').value;
+            const type = document.getElementById('tradeType').value;
+            const entry_price = parseFloat(document.getElementById('entryPrice').value);
+            const quantity = parseFloat(document.getElementById('quantity').value);
+            const leverage = parseFloat(document.getElementById('leverage').value) || 1;
+
+            if (!pair || !entry_price || !quantity) {
+                showMessage('message', 'الرجاء ملء جميع الحقول', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/open-trade`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ pair, type, entry_price, quantity, leverage })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('message', 'تم فتح الصفقة بنجاح!', 'success');
+                    hideTradeForm();
+                    loadDashboard();
+                } else {
+                    showMessage('message', data.error, 'error');
+                }
+            } catch (error) {
+                showMessage('message', 'خطأ: ' + error.message, 'error');
+            }
+        }
+
+        // تحميل البيانات
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const user = await response.json();
+
+                document.getElementById('balance').textContent = user.balance.toFixed(2);
+                document.getElementById('frozenBalance').textContent = user.frozen_balance.toFixed(2);
+                document.getElementById('totalBalance').textContent = (user.balance + user.frozen_balance).toFixed(2);
+
+                // تحميل الصفقات
+                const tradesResponse = await fetch(`${API_URL}/open-trades`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const trades = await tradesResponse.json();
+                document.getElementById('openTradesCount').textContent = trades.length;
+
+                // عرض الصفقات
+                if (trades.length === 0) {
+                    document.getElementById('tradesTable').innerHTML = '<p style="text-align: center; color: #999;">لا توجد صفقات مفتوحة</p>';
+                } else {
+                    let html = '<table><tr><th>الزوج</th><th>النوع</th><th>السعر</th><th>الكمية</th><th>الحالة</th></tr>';
+                    trades.forEach(trade => {
+                        html += `<tr>
+                            <td>${trade.pair}</td>
+                            <td>${trade.type === 'buy' ? 'شراء' : 'بيع'}</td>
+                            <td>$${trade.entry_price.toFixed(2)}</td>
+                            <td>${trade.quantity}</td>
+                            <td class="status-open">مفتوحة</td>
+                        </tr>`;
+                    });
+                    html += '</table>';
+                    document.getElementById('tradesTable').innerHTML = html;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // عرض/إخفاء النماذج
+        function showDashboard() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'block';
+            loadDashboard();
+        }
+
+        function showLoginForm() {
+            document.getElementById('authSection').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginBtn').style.display = 'block';
+            document.getElementById('logoutBtn').style.display = 'none';
+        }
+
+        function showTradeForm() {
+            document.getElementById('tradeForm').classList.remove('hidden');
+        }
+
+        function hideTradeForm() {
+            document.getElementById('tradeForm').classList.add('hidden');
+            document.getElementById('pair').value = '';
+            document.getElementById('entryPrice').value = '';
+            document.getElementById('quantity').value = '';
+            document.getElementById('leverage').value = '1';
+        }
+
+        function showDepositForm() {
+            alert('نظام الإيداع قريباً');
+        }
+
+        function showWithdrawForm() {
+            alert('نظام السحب قريباً');
+        }
+
+        function toggleRegister() {
+            document.getElementById('registerForm').classList.toggle('hidden');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            token = null;
+            currentUser = null;
+            showLoginForm();
+        }
+
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="${type}">${message}</div>`;
+            setTimeout(() => {
+                element.innerHTML = '';
+            }, 5000);
+        }
+
+        // التحقق من تسجيل الدخول عند التحميل
+        window.addEventListener('load', () => {
+            if (token) {
+                showDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
